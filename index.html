@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil SMP Negeri 24 Malang</title>
+    <style>
+        :root {
+            /* Tema Warna Hijau Gradasi */
+            --green-dark: #052c17;
+            --green-mid: #0f5132;
+            --green-bright: #198754;
+            --green-light: #20c997;
+            --green-accent: #00ff87;
+            --bg-body: #eef7f2;
+            --card-bg: #ffffff;
+            --text-main: #112a1d;
+            --text-light: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+
+        /* MENU NAVIGASI POIN (STICKY NAVBAR) */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, var(--green-dark) 0%, var(--green-mid) 100%);
+            padding: 12px 15px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-title {
+            color: var(--green-accent);
+            font-weight: bold;
+            font-size: 0.95em;
+            margin-right: 5px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--green-bright) 0%, var(--green-light) 100%);
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.88em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .nav-btn:hover {
+            background: var(--green-accent);
+            color: var(--green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,255,135,0.4);
+        }
+
+        /* HEADER DENGAN GRADASI HIJAU MEWAH */
+        header {
+            background: linear-gradient(135deg, #031b0e 0%, #0a3a22 40%, #136a43 75%, #20c997 100%);
+            color: var(--text-light);
+            padding: 55px 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2.6em;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+        }
+
+        header h3 {
+            color: var(--green-accent);
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 0.95em;
+            max-width: 750px;
+            margin: 0 auto 20px auto;
+            opacity: 0.92;
+        }
+
+        .badge-student {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--green-accent) 0%, #b9f6ca 100%);
+            color: var(--green-dark);
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 0.95em;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        /* CARD STYLE DENGAN BORDER GRADASI */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 14px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 20px rgba(15,81,50,0.08);
+            border: 1px solid #d1e7dd;
+            position: relative;
+            overflow: hidden;
+            scroll-margin-top: 85px;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--green-dark) 0%, var(--green-bright) 50%, var(--green-accent) 100%);
+        }
+
+        h2 {
+            color: var(--green-dark);
+            font-size: 1.6em;
+            margin-bottom: 18px;
+            display: inline-block;
+            padding-bottom: 5px;
+            border-bottom: 3px solid var(--green-light);
+        }
+
+        .visi-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid var(--green-mid);
+            padding: 18px 22px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            color: var(--green-dark);
+            font-weight: 500;
+        }
+
+        ul {
+            padding-left: 22px;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+        }
+
+        /* GRID PROGRAM UNGGULAN */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .program-item {
+            background: #f4faf6;
+            border: 1px solid #c8e6c9;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 5px solid var(--green-bright);
+            transition: transform 0.2s ease;
+        }
+
+        .program-item:hover {
+            transform: translateY(-3px);
+            background: #e8f5e9;
+        }
+
+        .program-item h4 {
+            color: var(--green-mid);
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        /* BADGE FASILITAS */
+        .facility-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-bright) 100%);
+            color: var(--text-light);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* TABEL PRESTASI */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        table th {
+            background: linear-gradient(90deg, var(--green-dark) 0%, var(--green-mid) 100%);
+            color: var(--text-light);
+            text-align: left;
+            padding: 14px 16px;
+        }
+
+        table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f4faf6;
+        }
+
+        /* SOSMED LIST */
+        .social-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .social-list li {
+            padding: 12px 0;
+            border-bottom: 1px dashed #a3cfbb;
+            display: flex;
+            align-items: center;
+            font-size: 1.02em;
+        }
+
+        .social-list strong {
+            width: 130px;
+            color: var(--green-dark);
+        }
+
+        .social-list span {
+            color: var(--green-bright);
+            font-weight: bold;
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--green-dark) 0%, #0a3a22 100%);
+            color: var(--text-light);
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGASI PILIHAN POIN -->
+    <nav>
+        <span class="nav-title">Pilih Poin:</span>
+        <a href="#sejarah" class="nav-btn">Sejarah</a>
+        <a href="#visi-misi" class="nav-btn">Visi & Misi</a>
+        <a href="#program" class="nav-btn">Program Unggulan</a>
+        <a href="#fasilitas" class="nav-btn">Fasilitas</a>
+        <a href="#prestasi" class="nav-btn">Prestasi</a>
+        <a href="#sosmed" class="nav-btn">Media Sosial</a>
+    </nav>
+
+    <!-- HEADER PROFILE -->
+    <header>
+        <h1>SMP NEGERI 24 MALANG</h1>
+        <h3>GRAHA INSAN CENDEKIA</h3>
+        <p>Jl. Simpang Laksda Adi Sucipto (Gang Makam), Kel. Pandanwangi, Kec. Blimbing, Kota Malang</p>
+        <div class="badge-student">
+            Disusun oleh: Nizham Riva Pratama / 24 — Kelas 9A
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- POIN 1: SEJARAH -->
+        <section id="sejarah" class="card">
+            <h2>Sejarah Singkat</h2>
+            <p><strong>17 Juli 2006:</strong> SMP Negeri 24 Malang diresmikan pada tanggal 17 Juli 2006 oleh Wali Kota Malang yang menjabat saat itu, menandai berdirinya salah satu sekolah menengah pertama negeri di Kota Malang.</p>
+            <p style="margin-top: 10px;"><strong>Lokasi:</strong> Sekolah berlokasi di Jalan Simpang Laksda Adi Sucipto (Gang Makam), Kelurahan Pandanwangi, Kecamatan Blimbing, Kota Malang.</p>
+        </section>
+
+        <!-- POIN 2: VISI & MISI -->
+        <section id="visi-misi" class="card">
+            <h2>Visi & Misi Sekolah</h2>
+            
+            <div class="visi-box">
+                <strong>VISI:</strong><br>
+                Terwujudnya insan SMP Negeri 24 Malang yang SMART (Santun, Mandiri, Aktif, Religius, Trampil), sehat, peduli, dan berbudaya lingkungan dengan berlandaskan iman dan taqwa kepada Tuhan Yang Maha Esa.
+            </div>
+
+            <p><strong>MISI:</strong></p>
+            <ul>
+                <li>Meningkatkan kompetensi lulusan yang cerdas, terampil, kompetitif, cinta tanah air, beriman, dan bertaqwa.</li>
+                <li>Melaksanakan standar pengembangan Kurikulum Tingkat Satuan Pendidikan (KTSP) di sekolah.</li>
+                <li>Mewujudkan karakter warga sekolah yang SMART (Santun, Mandiri, Aktif, Religius, Trampil).</li>
+                <li>Membangun karakter warga sekolah untuk mewujudkan upaya pelestarian lingkungan sekolah.</li>
+                <li>Meningkatkan upaya pencegahan kerusakan dan pencemaran lingkungan melalui sarana-prasarana ramah lingkungan.</li>
+                <li>Meningkatkan upaya perlindungan terhadap lingkungan sekolah.</li>
+                <li>Meningkatkan standar pendidik dan tenaga kependidikan yang relevan dengan kebutuhan perkembangan masa kini.</li>
+            </ul>
+        </section>
+
+        <!-- POIN 3: PROGRAM UNGGULAN -->
+        <section id="program" class="card">
+            <h2>Program Unggulan Sekolah</h2>
+            <div class="program-grid">
+                <div class="program-item">
+                    <h4>Bintalkar</h4>
+                    <p>Bimbingan Mental dan Karakter — program pembinaan mental, disiplin, dan karakter peserta didik, umumnya dilaksanakan setelah liburan sekolah.</p>
+                </div>
+                <div class="program-item">
+                    <h4>Sigesit</h4>
+                    <p>Siaran Gerbang Informasi Sekolah Terintegrasi — kegiatan penyiaran informasi dan pengumuman sekolah melalui ruang siaran.</p>
+                </div>
+                <div class="program-item">
+                    <h4>Radio 24</h4>
+                    <p>Program pemutaran lagu dan penyampaian informasi sekolah pada waktu istirahat.</p>
+                </div>
+                <div class="program-item">
+                    <h4>Ekstrakurikuler</h4>
+                    <p>Kegiatan untuk mengembangkan minat, bakat, dan keterampilan peserta didik.</p>
+                </div>
+                <div class="program-item">
+                    <h4>MPLS</h4>
+                    <p>Masa Pengenalan Lingkungan Sekolah — program pengenalan lingkungan, tata tertib, dan budaya sekolah bagi peserta didik baru.</p>
+                </div>
+                <div class="program-item">
+                    <h4>Budaya 5S</h4>
+                    <p>Senyum, Salam, Sapa, Sopan, dan Santun — pembiasaan sikap ramah melalui penyambutan peserta didik di gerbang sekolah.</p>
+                </div>
+                <div class="program-item">
+                    <h4>Kegiatan Literasi</h4>
+                    <p>Program pembiasaan membaca untuk meningkatkan kemampuan literasi dan berpikir kritis.</p>
+                </div>
+                <div class="program-item">
+                    <h4>Kegiatan Keagamaan</h4>
+                    <p>Pembiasaan ibadah, seperti salat berjamaah dan kegiatan keagamaan rutin di sekolah.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- POIN 4: FASILITAS -->
+        <section id="fasilitas" class="card">
+            <h2>Fasilitas Sekolah</h2>
+            <div class="facility-tags">
+                <span class="tag">Ruang Kelas</span>
+                <span class="tag">Perpustakaan</span>
+                <span class="tag">Laboratorium</span>
+                <span class="tag">Mushola Putra/Putri</span>
+                <span class="tag">Lapangan Voli</span>
+                <span class="tag">Lapangan Basket</span>
+                <span class="tag">Kantin</span>
+                <span class="tag">Pendopo</span>
+                <span class="tag">Toilet</span>
+                <span class="tag">Koperasi</span>
+                <span class="tag">UKS</span>
+                <span class="tag">Ruang TU</span>
+                <span class="tag">Ruang Guru</span>
+                <span class="tag">Lobby</span>
+                <span class="tag">Ruang Alat Olahraga</span>
+            </div>
+        </section>
+
+        <!-- POIN 5: PRESTASI SISWA -->
+        <section id="prestasi" class="card">
+            <h2>Prestasi Siswa</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Tahun</th>
+                        <th>Prestasi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Abi Dwi Ardiansyah</td>
+                        <td>2008</td>
+                        <td>Juara 3 Sepak Bola Se-Indonesia</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Alifia Aiswara</td>
+                        <td>2020</td>
+                        <td>Lomba Pramuka Akagatra</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Fahriel Yanuar Firmansyah</td>
+                        <td>2017</td>
+                        <td>Juara 2 Kumite Pemula Putra (-32 kg), O2SN Kota Malang</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Fahriel Yanuar Firmansyah</td>
+                        <td>2018</td>
+                        <td>Juara 1 Karate O2SN, Kecamatan Kedungkandang</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Fahriel Yanuar Firmansyah</td>
+                        <td>2018</td>
+                        <td>Juara 3 Karate O2SN, Kota Malang</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 15px; font-size: 0.9em; color: #4a7c59;">*Prestasi siswa terus bertambah seiring aktifnya kegiatan ekstrakurikuler dan program pembinaan bakat di sekolah.</p>
+        </section>
+
+        <!-- POIN 6: MEDIA SOSIAL -->
+        <section id="sosmed" class="card">
+            <h2>Media Sosial SMPN 24 Malang</h2>
+            <p style="margin-bottom: 15px;">Ikuti dan pantau informasi terbaru dari sekolah kami:</p>
+            <ul class="social-list">
+                <li><strong>Instagram:</strong> <span>@smpnegeri24malang</span></li>
+                <li><strong>TikTok:</strong> <span>Smp 24 Malang</span></li>
+                <li><strong>YouTube:</strong> <span>SMP Negeri 24 Malang</span></li>
+                <li><strong>Facebook:</strong> <span>SMP Negeri 24 Malang</span></li>
+                <li><strong>X (Twitter):</strong> <span>@smpn24malang</span></li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; SMP Negeri 24 Malang | Tugas Sekolah Kelas 9A - Nizham Riva Pratama / 24</p>
+    </footer>
+
+</body>
+</html>
