@@ -1,5 +1,3 @@
-Masalah tersebut terjadi karena ada kode CSS/komentar yang terpasang di luar tag <style> (atau tag <style> tidak tertutup dengan benar), sehingga browser menganggapnya sebagai teks biasa dan menampilkannya di atas layar.
-Gunakan kode yang sudah dirapikan berikut. Seluruh CSS telah dipastikan berada di dalam tag <style> pada bagian <head>:
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -41,6 +39,18 @@ Gunakan kode yang sudah dirapikan berikut. Seluruh CSS telah dipastikan berada d
             padding-bottom: 90px;
         }
 
+        /* Keyframes untuk animasi Fade In */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         header {
             background: linear-gradient(135deg, #031b0e 0%, #0a3a22 40%, #136a43 75%, #20c997 100%);
             color: var(--text-light);
@@ -48,6 +58,7 @@ Gunakan kode yang sudah dirapikan berikut. Seluruh CSS telah dipastikan berada d
             text-align: center;
             box-shadow: 0 5px 20px rgba(0,0,0,0.2);
             width: 100%;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         header h1 {
@@ -81,6 +92,12 @@ Gunakan kode yang sudah dirapikan berikut. Seluruh CSS telah dipastikan berada d
             font-weight: 800;
             font-size: clamp(0.8em, 1.8vw, 0.95em);
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .badge-student:hover {
+            transform: scale(1.04);
+            box-shadow: 0 6px 15px rgba(0,255,135,0.4);
         }
 
         .container {
@@ -102,6 +119,13 @@ Gunakan kode yang sudah dirapikan berikut. Seluruh CSS telah dipastikan berada d
             overflow: hidden;
             scroll-margin-top: 20px;
             width: 100%;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(15,81,50,0.15);
         }
 
         .card::before {
@@ -131,6 +155,11 @@ Gunakan kode yang sudah dirapikan berikut. Seluruh CSS telah dipastikan berada d
             margin-bottom: 20px;
             color: var(--green-dark);
             font-weight: 500;
+            transition: transform 0.3s ease;
+        }
+
+        .visi-box:hover {
+            transform: translateX(4px);
         }
 
         ul {
@@ -139,6 +168,7 @@ Gunakan kode yang sudah dirapikan berikut. Seluruh CSS telah dipastikan berada d
 
         ul li {
             margin-bottom: 10px;
+            transition: color 0.2s ease;
         }
 
         .program-grid {
@@ -154,12 +184,13 @@ Gunakan kode yang sudah dirapikan berikut. Seluruh CSS telah dipastikan berada d
             border-radius: 10px;
             padding: 18px;
             border-left: 5px solid var(--green-bright);
-            transition: transform 0.2s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
         }
 
         .program-item:hover {
-            transform: translateY(-3px);
+            transform: translateY(-4px);
             background: #e8f5e9;
+            box-shadow: 0 6px 15px rgba(15,81,50,0.1);
         }
 
         .program-item h4 {
@@ -183,6 +214,14 @@ Gunakan kode yang sudah dirapikan berikut. Seluruh CSS telah dipastikan berada d
             font-size: 0.88em;
             font-weight: 600;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            cursor: default;
+        }
+
+        .tag:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 5px 12px rgba(15,81,50,0.25);
+            background: linear-gradient(135deg, var(--green-bright) 0%, var(--green-light) 100%);
         }
 
         .table-responsive {
@@ -214,8 +253,16 @@ Gunakan kode yang sudah dirapikan berikut. Seluruh CSS telah dipastikan berada d
             font-size: 0.92em;
         }
 
+        table tr {
+            transition: background-color 0.2s ease;
+        }
+
         table tr:nth-child(even) {
             background-color: #f4faf6;
+        }
+
+        table tr:hover {
+            background-color: #e2f3e9;
         }
 
         .social-list {
@@ -224,13 +271,20 @@ Gunakan kode yang sudah dirapikan berikut. Seluruh CSS telah dipastikan berada d
         }
 
         .social-list li {
-            padding: 12px 0;
+            padding: 12px 8px;
             border-bottom: 1px dashed #a3cfbb;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 5px;
             font-size: 0.98em;
+            transition: background-color 0.2s ease, padding-left 0.2s ease;
+            border-radius: 6px;
+        }
+
+        .social-list li:hover {
+            background-color: #f0f9f4;
+            padding-left: 12px;
         }
 
         .social-list strong {
@@ -289,7 +343,7 @@ Gunakan kode yang sudah dirapikan berikut. Seluruh CSS telah dipastikan berada d
             border-radius: 20px;
             font-size: 0.82em;
             font-weight: bold;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             box-shadow: 0 2px 6px rgba(0,0,0,0.15);
             flex-shrink: 0;
         }
@@ -297,8 +351,12 @@ Gunakan kode yang sudah dirapikan berikut. Seluruh CSS telah dipastikan berada d
         .nav-btn:hover {
             background: var(--green-accent);
             color: var(--green-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(0,255,135,0.4);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 4px 12px rgba(0,255,135,0.4);
+        }
+
+        .nav-btn:active {
+            transform: translateY(-1px) scale(0.98);
         }
 
         @media (max-width: 768px) {
@@ -489,4 +547,3 @@ Gunakan kode yang sudah dirapikan berikut. Seluruh CSS telah dipastikan berada d
 
 </body>
 </html>
-
