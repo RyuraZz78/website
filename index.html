@@ -1,350 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil SMP Negeri 24 Malang</title>
-    <style>
-        :root {
-            --green-dark: #052c17;
-            --green-mid: #0f5132;
-            --green-bright: #198754;
-            --green-light: #20c997;
-            --green-accent: #00ff87;
-            --bg-body: #eef7f2;
-            --card-bg: #ffffff;
-            --text-main: #112a1d;
-            --text-light: #ffffff;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            height: 100%;
-        }
-
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            padding-bottom: 90px;
-        }
-
-        /* Keyframes untuk animasi Fade In */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        header {
-            background: linear-gradient(135deg, #031b0e 0%, #0a3a22 40%, #136a43 75%, #20c997 100%);
-            color: var(--text-light);
-            padding: clamp(30px, 6vw, 60px) 20px;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-            width: 100%;
-            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        header h1 {
-            font-size: clamp(1.8em, 4vw, 2.6em);
-            margin-bottom: 5px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
-        }
-
-        header h3 {
-            color: var(--green-accent);
-            font-size: clamp(1.05em, 2.5vw, 1.3em);
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-
-        header p {
-            font-size: clamp(0.85em, 2vw, 0.98em);
-            max-width: 750px;
-            margin: 0 auto 20px auto;
-            opacity: 0.92;
-        }
-
-        .badge-student {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--green-accent) 0%, #b9f6ca 100%);
-            color: var(--green-dark);
-            padding: 8px 20px;
-            border-radius: 30px;
-            font-weight: 800;
-            font-size: clamp(0.8em, 1.8vw, 0.95em);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .badge-student:hover {
-            transform: scale(1.04);
-            box-shadow: 0 6px 15px rgba(0,255,135,0.4);
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1100px;
-            margin: 20px auto;
-            padding: 0 clamp(15px, 3vw, 30px);
-            flex: 1;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border-radius: 14px;
-            padding: clamp(20px, 4vw, 32px);
-            margin-bottom: 25px;
-            box-shadow: 0 8px 20px rgba(15,81,50,0.08);
-            border: 1px solid #d1e7dd;
-            position: relative;
-            overflow: hidden;
-            scroll-margin-top: 20px;
-            width: 100%;
-            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 28px rgba(15,81,50,0.15);
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 6px;
-            background: linear-gradient(90deg, var(--green-dark) 0%, var(--green-bright) 50%, var(--green-accent) 100%);
-        }
-
-        h2 {
-            color: var(--green-dark);
-            font-size: clamp(1.3em, 3vw, 1.6em);
-            margin-bottom: 16px;
-            display: inline-block;
-            padding-bottom: 5px;
-            border-bottom: 3px solid var(--green-light);
-        }
-
-        .visi-box {
-            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
-            border-left: 5px solid var(--green-mid);
-            padding: 16px 20px;
-            border-radius: 6px;
-            margin-bottom: 20px;
-            color: var(--green-dark);
-            font-weight: 500;
-            transition: transform 0.3s ease;
-        }
-
-        .visi-box:hover {
-            transform: translateX(4px);
-        }
-
-        ul {
-            padding-left: 20px;
-        }
-
-        ul li {
-            margin-bottom: 10px;
-            transition: color 0.2s ease;
-        }
-
-        .program-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 18px;
-            margin-top: 15px;
-        }
-
-        .program-item {
-            background: #f4faf6;
-            border: 1px solid #c8e6c9;
-            border-radius: 10px;
-            padding: 18px;
-            border-left: 5px solid var(--green-bright);
-            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-        }
-
-        .program-item:hover {
-            transform: translateY(-4px);
-            background: #e8f5e9;
-            box-shadow: 0 6px 15px rgba(15,81,50,0.1);
-        }
-
-        .program-item h4 {
-            color: var(--green-mid);
-            margin-bottom: 8px;
-            font-size: 1.05em;
-        }
-
-        .facility-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .tag {
-            background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-bright) 100%);
-            color: var(--text-light);
-            padding: 7px 16px;
-            border-radius: 20px;
-            font-size: 0.88em;
-            font-weight: 600;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-            cursor: default;
-        }
-
-        .tag:hover {
-            transform: translateY(-2px) scale(1.03);
-            box-shadow: 0 5px 12px rgba(15,81,50,0.25);
-            background: linear-gradient(135deg, var(--green-bright) 0%, var(--green-light) 100%);
-        }
-
-        .table-responsive {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            margin-top: 15px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-
-        table {
-            width: 100%;
-            min-width: 500px;
-            border-collapse: collapse;
-        }
-
-        table th {
-            background: linear-gradient(90deg, var(--green-dark) 0%, var(--green-mid) 100%);
-            color: var(--text-light);
-            text-align: left;
-            padding: 12px 14px;
-            font-size: 0.95em;
-        }
-
-        table td {
-            padding: 12px 14px;
-            border-bottom: 1px solid #e0e0e0;
-            font-size: 0.92em;
-        }
-
-        table tr {
-            transition: background-color 0.2s ease;
-        }
-
-        table tr:nth-child(even) {
-            background-color: #f4faf6;
-        }
-
-        table tr:hover {
-            background-color: #e2f3e9;
-        }
-
-        .social-list {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .social-list li {
-            padding: 12px 8px;
-            border-bottom: 1px dashed #a3cfbb;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.98em;
-            transition: background-color 0.2s ease, padding-left 0.2s ease;
-            border-radius: 6px;
-        }
-
-        .social-list li:hover {
-            background-color: #f0f9f4;
-            padding-left: 12px;
-        }
-
-        .social-list strong {
-            min-width: 120px;
-            color: var(--green-dark);
-        }
-
-        .social-list span {
-            color: var(--green-bright);
-            font-weight: bold;
-            word-break: break-all;
-        }
-
-        footer {
-            background: linear-gradient(135deg, var(--green-dark) 0%, #0a3a22 100%);
-            color: var(--text-light);
-            text-align: center;
-            padding: 20px;
-            margin-top: auto;
-            font-size: 0.88em;
-            width: 100%;
-        }
-
-        nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            width: 100%;
-            background: linear-gradient(90deg, var(--green-dark) 0%, var(--green-mid) 100%);
-            padding: 10px 15px;
-            z-index: 1000;
-            box-shadow: 0 -4px 12px rgba(0,0,0,0.25);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            overflow-x: auto;
-            white-space: nowrap;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .nav-title {
-            color: var(--green-accent);
-            font-weight: bold;
-            font-size: 0.9em;
-            margin-right: 5px;
-            flex-shrink: 0;
-        }
-
-        .nav-btn {
-            background: linear-gradient(135deg, var(--green-bright) 0%, var(--green-light) 100%);
-            color: var(--text-light);
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.82em;
-            font-weight: bold;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SONORA — Pencari Lagu</title>
+<style>
+:root{--bg:#0c0e12;--panel:#151820;--panel2:#1c212b;--text:#f1f3f7;--muted:#9aa3b2;--accent:#8d7aff;--accent2:#c1b6ff;--line:#282e39;--green:#8ee3bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#202039 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:28px 20px 120px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:46px}.logo{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:3px}.mark{height:34px;width:34px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#ed80b9);display:grid;place-items:center;font-size:19px}.top small{color:var(--muted)}.hero{text-align:center;margin-bottom:30px}.eyebrow{color:var(--accent2);letter-spacing:3px;font-size:12px;font-weight:700}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.1;margin:12px 0}.hero p{color:var(--muted);margin:0}.searchbox{max-width:720px;margin:28px auto 14px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:8px;display:flex;gap:8px;box-shadow:0 12px 45px #0004}.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:16px;padding:14px}.searchbox button{border:0;border-radius:12px;background:var(--accent);color:white;padding:0 24px;font-weight:750;cursor:pointer}.searchbox button:hover{filter:brightness(1.12)}.quick{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:32px}.chip{background:transparent;border:1px solid var(--line);color:var(--muted);padding:7px 13px;border-radius:999px;cursor:pointer}.chip:hover,.chip.active{border-color:var(--accent);color:var(--accent2);background:#8d7aff15}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}.sectionhead h2{font-size:19px;margin:0}.sectionhead span{font-size:13px;color:var(--muted)}.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;transition:.18s}.card:hover{transform:translateY(-2px);border-color:#45405f}.cover{width:100%;aspect-ratio:1;object-fit:cover;border-radius:11px;background:var(--panel2)}.track{display:flex;gap:11px;align-items:center;margin-top:12px}.trackinfo{min-width:0;flex:1}.tracktitle{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.artist{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.actions{display:flex;gap:8px;margin-top:12px}.actions a,.actions button{flex:1;text-align:center;text-decoration:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px;border-radius:10px;font-size:13px;cursor:pointer}.actions .play{background:#8d7aff20;color:var(--accent2);border-color:#8d7aff55}.actions button:hover,.actions a:hover{filter:brightness(1.2)}.heart{flex:0 0 40px!important;color:#ff7ca7!important}.empty{border:1px dashed var(--line);border-radius:15px;text-align:center;padding:40px 15px;color:var(--muted);grid-column:1/-1}.hidden{display:none!important}.status{text-align:center;color:var(--muted);padding:26px}.player{position:fixed;bottom:0;left:0;right:0;background:#12151beF;border-top:1px solid var(--line);backdrop-filter:blur(16px);padding:12px 20px;z-index:5}.playerinner{max-width:1050px;margin:auto;display:flex;align-items:center;gap:14px}.player img{height:48px;width:48px;object-fit:cover;border-radius:9px}.pinfo{min-width:0;flex:1}.pname{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.partist{color:var(--muted);font-size:13px}.player button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:50%;width:42px;height:42px;font-size:17px;cursor:pointer}.player audio{width:min(42%,380px);height:38px}.note{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:10px 15px;border-radius:12px;display:none;z-index:9}.toast.show{display:block}
+@media(max-width:600px){.wrap{padding:20px 14px 120px}.top{margin-bottom:32px}.top small{display:none}.searchbox button{padding:0 16px}.results{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:9px}.actions{gap:5px}.actions a,.actions button{padding:8px 5px;font-size:12px}.playerinner{gap:9px}.player audio{width:40%;}.player img{height:40px;width:40px}.player button{height:38px;width:38px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo"><div class="mark">♫</div> SONORA</div><small>Music discovery · Preview player</small></header>
+<section class="hero"><div class="eyebrow">MUSIC SEARCH</div><h1>Temukan lagu favoritmu.</h1><p>Cari lagu, dengarkan preview, dan temukan musik baru.</p>
+<form class="searchbox" id="searchForm"><input id="query" autocomplete="off" placeholder="Judul lagu, artis, atau album…" aria-label="Cari lagu"><button type="submit">Cari</button></form>
+<div class="quick"><button class="chip" data-query="Japanese rock">Japanese Rock</button><button class="chip" data-query="J-pop">J-Pop</button><button class="chip" data-query="Metal">Metal</button><button class="chip" data-query="Shoegaze">Shoegaze</button><button class="chip" data-query="Electronic">Electronic</button></div></section>
+<div class="sectionhead"><h2 id="sectionTitle">Hasil pencarian</h2><span id="count"></span></div><div class="results" id="results"><div class="empty">Cari lagu atau artis untuk memulai.</div></div>
+<p class="note">Data lagu disediakan oleh iTunes Search. Preview hanya tersedia jika pemilik lagu menyediakan cuplikan audio.</p>
+</div>
+<div class="player"><div class="playerinner"><img id="pcover" src="https://placehold.co/100x100/1c212b/999?text=♫" alt="Album"><div class="pinfo"><div class="pname" id="pname">Belum ada lagu diputar</div><div class="partist" id="partist">Pilih tombol preview pada hasil pencarian</div></div><button id="playPause" title="Play/Pause">▶</button><audio id="audio" controls></audio></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);const results=$('#results'),query=$('#query'),audio=$('#audio');let current=[];let favorites=JSON.parse(localStorage.getItem('sonora_favs')||'[]');let toastTimer;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(list){current=list;$('#count').textContent=list.length?`${list.length} lagu`:'';results.innerHTML='';if(!list.length){results.innerHTML='<div class="empty">Tidak ada hasil. Coba kata kunci lain.</div>';return}list.forEach((song,i)=>{let fav=favorites.some(f=>f.trackId===song.trackId);const card=document.createElement('article');card.className='card';card.innerHTML=`<img class="cover" src="${esc(song.artworkUrl100?.replace('100x100','500x500')||'https://placehold.co/500/1c212b/999?text=No+Cover')}" alt="Cover ${esc(song.trackName)}" loading="lazy"><div class="track"><div class="trackinfo"><div class="tracktitle" title="${esc(song.trackName)}">${esc(song.trackName)}</div><div class="artist">${esc(song.artistName)} · ${esc(song.collectionName||'Single')}</div></div><button class="heart" title="Favorit">${fav?'♥':'♡'}</button></div><div class="actions"><button class="play" data-play="${i}">${song.previewUrl?'▶ Preview':'No preview'}</button><a target="_blank" rel="noopener" href="${esc(song.trackViewUrl||'#')}">iTunes ↗</a><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(song.trackName+' '+song.artistName)}">YouTube ↗</a></div>`;
+card.querySelector('[data-play]').addEventListener('click',()=>playSong(song));card.querySelector('.heart').addEventListener('click',()=>toggleFav(song));results.appendChild(card);});}
+async function search(q){if(!q.trim())return;$('#sectionTitle').textContent='Hasil pencarian';results.innerHTML='<div class="status">Mencari lagu…</div>';$('#count').textContent='';try{const url='https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&entity=song&limit=40';const res=await fetch(url,{mode:'cors'});if(!res.ok)throw new Error('API_RESPONSE_'+res.status);const data=await res.json();render(data.results||[]);if(!data.results?.length){results.innerHTML='<div class="empty">Tidak ada hasil dari katalog. Kamu masih bisa mencari di YouTube.</div>'+fallbackLinks(q);toast('Lagu tidak ditemukan');}}catch(e){results.innerHTML='<div class="empty">Katalog lagu tidak dapat diakses saat ini.<br>Gunakan pencarian alternatif di bawah.</div>'+fallbackLinks(q);$('#count').textContent='';}}
+function fallbackLinks(q){const term=encodeURIComponent(q);return `<div class="card" style="grid-column:1/-1"><div style="font-weight:700;margin-bottom:8px">Pencarian alternatif</div><div class="actions"><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${term}">Cari di YouTube ↗</a><a target="_blank" rel="noopener" href="https://open.spotify.com/search/${term}">Cari di Spotify ↗</a><a target="_blank" rel="noopener" href="https://music.youtube.com/search?q=${term}">YouTube Music ↗</a></div></div>`}
+function playSong(song){if(!song.previewUrl){toast('Preview tidak tersedia untuk lagu ini');return}audio.src=song.previewUrl;audio.play().catch(()=>toast('Preview tidak dapat diputar'));$('#pcover').src=song.artworkUrl100||'';$('#pname').textContent=song.trackName;$('#partist').textContent=song.artistName;$('#playPause').textContent='❚❚'}
+$('#playPause').onclick=()=>{if(!audio.src){toast('Pilih lagu yang memiliki preview terlebih dahulu');return}if(audio.paused){audio.play();$('#playPause').textContent='❚❚'}else{audio.pause();$('#playPause').textContent='▶'}};audio.addEventListener('play',()=>$('#playPause').textContent='❚❚');audio.addEventListener('pause',()=>$('#playPause').textContent='▶');
+function toggleFav(song){let idx=favorites.findIndex(f=>f.trackId===song.trackId);if(idx>=0){favorites.splice(idx,1);toast('Dihapus dari favorit')}else{favorites.unshift(song);toast('Ditambahkan ke favorit')}localStorage.setItem('sonora_favs',JSON.stringify(favorites));render(current)}
+$('#searchForm').addEventListener('submit',e=>{e.preventDefault();search(query.value)});document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{query.value=b.dataset.query;search(query.value)});
+</script>
+</body></html>
+       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
             flex-shrink: 0;
         }
 
